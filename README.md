@@ -1,50 +1,63 @@
-# Pomodoro Focus Timer
+# 我的专注助手
 
-A clean, responsive Pomodoro focus timer with customizable intervals, sound notifications and session tracking. Built with vanilla HTML, CSS and JavaScript — no frameworks, no build step, no dependencies.
+一款适用于电脑和手机的简体中文番茄钟。选一件想完成的事，专注 25 分钟，再休息 5 分钟。
 
-**[→ Try it live](https://dacheson.github.io/pomodoro-timer/)**
+**[打开中文版番茄钟](https://lecen-z.github.io/pomodoro-timer/)**
 
-![A focus session running, showing the countdown ring and mode tabs](docs/screenshot.png)
+![我的专注助手的深色界面，圆形计时器显示 25 分钟，下方有开始和重置按钮](docs/screenshot-zh.png)
 
-## Features
+## 从第一轮专注开始
 
-- **Three timer modes:** Focus (25 min), Short Break (5 min), Long Break (15 min)
-- **Auto-advance sessions:** Automatically cycles through Focus → Short Break → Long Break
-- **Customizable durations:** Adjust focus, short break, long break lengths and long break interval
-- **Auto-start options:** Optionally auto-start breaks and/or focus sessions
-- **Sound notifications:** Web Audio API–generated chimes when sessions end (no external files)
-- **Mute toggle:** Silence notifications with one click; preference persisted
-- **Session history:** Track completed sessions with today's stats and a scrollable log
-- **localStorage persistence:** Settings, mute state, and session history survive page reloads
-- **Dark theme:** Calm, focused aesthetic with a large central timer and SVG progress ring
-- **Responsive design:** Works on desktop and mobile (down to 320px)
-- **Keyboard shortcuts:** Space (start/pause), R (reset), M (mute), S (settings)
-- **Accessible:** ARIA labels, live regions, and full keyboard navigation
+1. 选择「专注」，点击「开始」。圆环显示倒计时进度，浏览器标签页也会显示剩余时间。
+2. 如果临时有事，点击「暂停」。回来后点击「继续」即可接着计时。
+3. 默认每组有 4 轮专注。前 3 轮结束后各休息 5 分钟，第 4 轮结束后休息 15 分钟。
+4. 每段计时结束后，页面会自动切换模式。点击「开始」进入下一段，或在右上角的齿轮设置中开启自动计时。你也可以在这里调整专注时长、休息时长和每组轮数。
 
-## Running locally
+## 提示音与记录
 
-No tooling required — the app is three static files.
+- **提示音**　计时结束时，浏览器会通过 Web Audio API 生成提示音。点击扬声器图标即可静音。
+- **专注记录**　点击时钟图标，查看今天的专注次数、专注总时长和休息总时长。下方会列出最近 20 条专注和休息记录。
+- **数据保存**　设置、静音状态和记录保存在当前浏览器的 `localStorage` 中。换设备或换浏览器时，记录不会自动同步。
+
+## 键盘快捷键与无障碍支持
+
+切换计时模式时，屏幕阅读器可以读出当前模式和剩余时间。编辑时长时，以下快捷键会暂时停用。
+
+| 按键 | 操作 |
+| --- | --- |
+| 空格 | 开始、暂停或继续 |
+| R | 重置当前计时 |
+| M | 关闭或开启提示音 |
+| S | 打开或收起设置 |
+
+## 在电脑上运行
+
+本项目使用原生 HTML、CSS 和 JavaScript，无需安装依赖或编译。下载并解压[中文版源码](https://github.com/lecen-z/pomodoro-timer/archive/refs/heads/main.zip)，双击根目录中的 `index.html` 即可使用。
+
+如果已经安装了 Git 和 Python 3，也可以在终端运行以下命令。
 
 ```bash
-git clone https://github.com/dacheson/pomodoro-timer.git
+git clone https://github.com/lecen-z/pomodoro-timer.git
 cd pomodoro-timer
-python -m http.server 8000   # or: npx serve .
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8000>.
+在浏览器打开 [本地番茄钟](http://127.0.0.1:8000/)。用完后，回到终端按 `Ctrl + C` 停止服务。
 
-## Project structure
+## 项目文件
 
-```
-index.html    markup, timer ring, settings and history panels
-style.css     dark theme, layout, responsive rules
-script.js     timer state machine, Web Audio chimes, localStorage
-```
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 页面结构、SVG 计时圆环、设置和记录面板 |
+| `style.css` | 深色主题、中文字体和响应式布局，适配窄至 320 像素的屏幕 |
+| `script.js` | 倒计时、模式切换、快捷键、提示音和数据保存 |
 
-## Deployment
+## 发布网站
 
-Deployed to GitHub Pages by the workflow in `.github/workflows/`, which publishes the repository root on every push to `main`. No build step runs.
+中文版通过 GitHub Pages 从 `main` 分支的根目录 `/ (root)` 发布。网页文件更新并合并到 `main` 后，GitHub Pages 会自动重新部署。
 
-## Licence
+## 来源与许可
 
-[MIT](LICENSE)
+本项目基于 David Acheson 的 [Pomodoro Focus Timer](https://github.com/dacheson/pomodoro-timer) 开发。[lecen-z](https://github.com/lecen-z) 在此版本中汉化了计时界面、设置、专注记录和无障碍提示，并调整了中文排版。
+
+项目沿用 [MIT 许可证](LICENSE)。
