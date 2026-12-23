@@ -22,7 +22,7 @@
   --danger: #ef4444;
   --radius: 12px;
   --transition: 0.3s ease;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 
 html {
@@ -127,6 +127,7 @@ body {
 
 .mode-tab {
   flex: 1;
+  white-space: nowrap;
   padding: 0.5rem 0.75rem;
   border: none;
   border-radius: 8px;
@@ -409,6 +410,13 @@ body.mode-longBreak .progress-ring__circle { stroke: var(--accent-long); }
 }
 
 /* Sessions */
+.stats-period {
+  float: right;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
 .stats-bar {
   display: flex;
   gap: 1rem;
@@ -498,6 +506,7 @@ body.mode-longBreak .progress-ring__circle { stroke: var(--accent-long); }
 .clear-confirm {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.85rem;
   color: var(--danger);
@@ -517,10 +526,18 @@ body.mode-longBreak .progress-ring__circle { stroke: var(--accent-long); }
 
 /* ===== FOOTER / SHORTCUTS ===== */
 .shortcuts-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
   font-size: 0.7rem;
   color: var(--text-dim);
   text-align: center;
   margin-top: 0.5rem;
+}
+
+.shortcuts-hint span {
+  white-space: nowrap;
 }
 
 kbd {
@@ -573,6 +590,14 @@ kbd {
 
   .stat-value {
     font-size: 1.25rem;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.9rem;
+  }
+
+  .clear-confirm span {
+    flex-basis: 100%;
   }
 }
 
