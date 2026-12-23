@@ -15,9 +15,9 @@
   };
 
   const MODE_LABELS = {
-    [MODE.focus]: 'Focus',
-    [MODE.shortBreak]: 'Short Break',
-    [MODE.longBreak]: 'Long Break'
+    [MODE.focus]: '专注',
+    [MODE.shortBreak]: '短暂休息',
+    [MODE.longBreak]: '长时间休息'
   };
 
   const MODE_ICONS = {
@@ -50,6 +50,7 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
 
+  const appName = $('.title').textContent;
   const elTimerText = $('#timer-text');
   const elTimerModeLabel = $('#timer-mode-label');
   const elPomodoroCounter = $('#pomodoro-counter');
@@ -149,7 +150,9 @@
 
     // Update tabs
     $$('.mode-tab').forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.mode === mode);
+      const active = tab.dataset.mode === mode;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
     });
 
     // Update labels
@@ -261,7 +264,7 @@
   }
 
   function updateTitle() {
-    document.title = formatTime(remainingSeconds) + ' — ' + MODE_LABELS[currentMode];
+    document.title = formatTime(remainingSeconds) + ' · ' + MODE_LABELS[currentMode] + ' - ' + appName;
   }
 
   function updateProgressRing() {
@@ -272,10 +275,14 @@
   }
 
   function updatePomodoroCounter() {
-    elPomodoroCounter.textContent = pomodoroCount + ' / ' + settings.longBreakInterval;
+    // The counter resets to zero during the long break at the end of a cycle.
+    elPomodoroCounter.textContent = pomodoroCount === 0
+      ? '本组专注已完成'
+      : '第 ' + pomodoroCount + ' 轮 / 共 ' + settings.longBreakInterval + ' 轮';
   }
 
   function updateButtons() {
+    elStartBtn.textContent = remainingSeconds > 0 && remainingSeconds < totalSeconds ? '继续' : '开始';
     if (isRunning) {
       elStartBtn.style.display = 'none';
       elPauseBtn.style.display = '';
@@ -286,6 +293,8 @@
   }
 
   function updateMuteUI() {
+    elMuteBtn.title = isMuted ? '开启提示音' : '关闭提示音';
+    elMuteBtn.setAttribute('aria-label', elMuteBtn.title);
     if (isMuted) {
       elSpeakerOn.style.display = 'none';
       elSpeakerOff.style.display = '';
@@ -372,17 +381,17 @@
     // Show last 20 sessions (most recent first)
     const last20 = sessions.slice(-20).reverse();
     if (last20.length === 0) {
-      elSessionLog.innerHTML = '<div class="session-log-empty">No sessions yet. Start your first focus!</div>';
+      elSessionLog.innerHTML = '<div class="session-log-empty">完成第一轮专注后，记录会显示在这里。</div>';
     } else {
       elSessionLog.innerHTML = last20.map(s => {
         const d = new Date(s.completedAt);
-        const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const timeStr = d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
         const icon = MODE_ICONS[s.type] || '⏱';
-        const label = MODE_LABELS[s.type] || s.type;
+        const label = MODE_LABELS[s.type] || '其他';
         return `<div class="session-entry">
           <span class="se-icon">${icon}</span>
           <span class="se-type">${label}</span>
-          <span class="se-duration">${s.duration} min</span>
+          <span class="se-duration">${s.duration} 分钟</span>
           <span class="se-time">${timeStr}</span>
         </div>`;
       }).join('');
@@ -439,10 +448,13 @@
     elSessionsPanel.hidden = true;
     elSettingsBtn.classList.remove('active');
     elSessionsBtn.classList.remove('active');
+    elSettingsBtn.setAttribute('aria-expanded', 'false');
+    elSessionsBtn.setAttribute('aria-expanded', 'false');
 
     if (!isOpen) {
       panel.hidden = false;
       btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
       if (panel === elSessionsPanel) {
         updateSessionsUI();
       }
